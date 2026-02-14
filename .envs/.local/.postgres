@@ -1,0 +1,7 @@
+# PostgreSQL
+# ------------------------------------------------------------------------------
+POSTGRES_HOST=postgres
+POSTGRES_PORT=5432
+POSTGRES_DB=homelab
+POSTGRES_USER=QwTugVYzpKUaUQiUYyEefqwzNXgwWUXA
+POSTGRES_PASSWORD=bykmNWTJdwUFJKRkpwUXA1N18C8IX0MXgVhlTWsoU5rmQQ79F4hFUcpUI8rFQrjD
