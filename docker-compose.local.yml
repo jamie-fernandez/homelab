@@ -23,9 +23,6 @@ services:
     ports:
       - '8000:8000'
     command: /start
-    environment:
-      - DJANGO_SUPERUSER_EMAIL=admin@example.com
-      - DJANGO_SUPERUSER_PASSWORD=password!1
 
   postgres:
     build:
