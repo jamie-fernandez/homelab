@@ -5,12 +5,7 @@ set -o pipefail
 set -o nounset
 
 
-python manage.py migrate --noinput
-
-# Create superuser if environment variables are set and the user does not exist
-if [ -n "$DJANGO_SUPERUSER_EMAIL" ] && [ -n "$DJANGO_SUPERUSER_PASSWORD" ]; then
-    python manage.py createsuperuser --noinput --email "$DJANGO_SUPERUSER_EMAIL"
-fi
-
+uv run python manage.py migrate --noinput
+uv run python manage.py ensure_superuser
 
 exec uvicorn config.asgi:application --host 0.0.0.0 --reload --reload-include '*.html'
