@@ -7,7 +7,7 @@ from django.urls import path
 from django.views import defaults as default_views
 from django.views.generic import TemplateView
 
-from .api import api
+from homelab.users.api import api
 
 urlpatterns = [
     path("", TemplateView.as_view(template_name="pages/home.html"), name="home"),
@@ -21,8 +21,8 @@ urlpatterns = [
     # User management
     path("users/", include("homelab.users.urls", namespace="users")),
     path("accounts/", include("allauth.urls")),
-    # Project urls
-    path("api/", api.urls),
+    # Project APIs
+    path("users/api/", api.urls),
     # Media files
     *static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT),
 ]
